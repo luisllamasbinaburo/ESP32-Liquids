@@ -1,13 +1,13 @@
 // Copyright 2026 Luis Llamas. SPDX-License-Identifier: Apache-2.0
 // Original PIC/FLIP implementation. Algorithm reference: Matthias Mueller,
 // Ten Minute Physics, "How to write a FLIP Water Simulator" (2022).
-#include "Water.h"
+#include "Tank.h"
 #include <algorithm>
 #include <cmath>
 #include <cstring>
 #include <new>
 
-namespace water {
+namespace liquids {
 
 // Colour while shading, before dithering to RGB565
 struct Color {
@@ -15,7 +15,7 @@ struct Color {
 };
 
 namespace {
-using namespace waterconfig;
+using namespace liquidsconfig;
 
 constexpr int NX = GridWidth, NY = GridHeight, Cells = NX * NY;
 constexpr int SW = RenderWidth / 2 + 2, SH = RenderHeight / 2 + 2;  // surface field, ~2 px per sample
@@ -860,4 +860,4 @@ void demoGravity(float seconds, float& gx, float& gy) {
     gy = std::sqrt(1 - gx * gx);
 }
 
-}  // namespace water
+}  // namespace liquids

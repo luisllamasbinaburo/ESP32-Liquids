@@ -1,7 +1,7 @@
 // Copyright 2026 Luis Llamas. SPDX-License-Identifier: Apache-2.0
-// PC simulator for the Water sketch.
+// PC simulator for the Liquids sketch.
 //
-// Compiles the real sketch (Water.ino + Water.cpp) against fake Arduino / M5Unified headers,
+// Compiles the real sketch (Liquids.ino + Tank.cpp) against fake Arduino / M5Unified headers,
 // drives the simulated accelerometer and buttons with a script, and records the screen inside
 // a drawn M5StickC Plus body (landscape):
 //   <frames>/demo-NNN.png    frames of demo.gif: water tilted, turned over, shaken and splashed
@@ -9,11 +9,11 @@
 //   <images>/liquids.png     every liquid
 //   <images>/markers.png     what the physics simulates vs what the screen shows
 //
-// Usage: water_sim <frames folder> <images folder>
+// Usage: liquids_sim <frames folder> <images folder>
 
 #include "Arduino.h"
 #include "M5Unified.h"
-#include "../../Water/Water.ino"
+#include "../../Liquids/Liquids.ino"
 
 #include <cstdlib>
 #include <functional>
@@ -251,7 +251,7 @@ int main(int argc, char** argv) {
 
     // ---- liquids.png: every liquid, a moment after a gentle rock
     std::vector<Image> liquids;
-    for (int k = 0; k < water::ThemeCount; k++) {
+    for (int k = 0; k < liquids::ThemeCount; k++) {
         selectTheme(k);
         Run(2500, Upright);
         Run(1150, Rocking);

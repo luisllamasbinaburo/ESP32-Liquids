@@ -1,15 +1,15 @@
 // Copyright 2026 Luis Llamas. SPDX-License-Identifier: Apache-2.0
-// ESP32-Water: a tank of liquid on an M5StickC Plus. Tilt it, shake it, splash it.
+// ESP32-Liquids: a tank of liquid on an M5StickC Plus. Tilt it, shake it, splash it.
 //   Tilt      gravity follows the device; shaking moves the liquid like a real container
 //   A         splash              hold A   refill the tank
 //   B         next liquid         hold B   automatic rocking on / off
 //   Power     frame rate and gravity overlay
 #include <M5Unified.h>
 #include <math.h>
-#include "Water.h"
+#include "Tank.h"
 #include "Themes.h"
 
-using namespace waterconfig;
+using namespace liquidsconfig;
 
 // On the ESP32 the physics runs in its own task on core 0, and the loop draws on core 1.
 // The PC simulator has no threads and runs both in the loop.
@@ -19,7 +19,7 @@ using namespace waterconfig;
 #define WATER_PHYSICS_TASK 0
 #endif
 
-water::Tank tank;
+liquids::Tank tank;
 uint16_t frameBuffer[RenderWidth * RenderHeight];  // static: a 64 KB block is not always free on the heap
 M5Canvas canvas(&M5.Display);
 
@@ -70,12 +70,12 @@ void showBanner(const char* text) {
 }
 
 void selectTheme(int index) {
-    theme = index % water::ThemeCount;
+    theme = index % liquids::ThemeCount;
     {
         TankLock lock;
-        tank.setLiquid(water::Themes[theme]);
+        tank.setLiquid(liquids::Themes[theme]);
     }
-    showBanner(water::Themes[theme].name);
+    showBanner(liquids::Themes[theme].name);
 }
 
 void readButtons() {
@@ -101,7 +101,7 @@ void readGravity(uint32_t elapsedMs) {
     float gx, gy;
     if (demoMode) {
         demoMs = (demoMs + elapsedMs) % 9600;
-        water::demoGravity(demoMs * 0.001f, gx, gy);
+        liquids::demoGravity(demoMs * 0.001f, gx, gy);
     } else {
         float ax, ay, az;
         if (!M5.Imu.getAccel(&ax, &ay, &az)) return;
@@ -150,7 +150,7 @@ void drawFrame(uint32_t now) {
         tank.capture();
     }
     // The sprite stores RGB565 big-endian, hence the byte swap
-    tank.render(frameBuffer, RenderWidth * RenderHeight, water::Themes[theme], true);
+    tank.render(frameBuffer, RenderWidth * RenderHeight, liquids::Themes[theme], true);
     drawOverlays(now);
     if (fitsScreen) {
         canvas.pushSprite(0, 0);
@@ -190,7 +190,7 @@ void setup() {
 
     if (!tank.begin()) {
         M5.Display.setTextColor(TFT_WHITE);
-        M5.Display.drawString("Water: not enough RAM", 4, 4);
+        M5.Display.drawString("Liquids: not enough RAM", 4, 4);
         for (;;) delay(1000);
     }
     demoMode = !M5.Imu.isEnabled();  // without an IMU, rock the tank automatically

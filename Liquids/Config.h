@@ -4,7 +4,7 @@
 #pragma once
 #include <stdint.h>
 
-namespace waterconfig {
+namespace liquidsconfig {
 
 // ---- Image
 constexpr int RenderWidth = 240;  // the tank image, scaled to fit other screens
@@ -42,4 +42,4 @@ constexpr uint32_t BannerMs = 1600;       // how long the liquid name stays on s
 constexpr float ImuXSign = -1.0f;  // screen gravity X = sign * accelerometer Y
 constexpr float ImuYSign = -1.0f;  // screen gravity Y = sign * accelerometer X
 
-}  // namespace waterconfig
+}  // namespace liquidsconfig

@@ -1,6 +1,6 @@
-# Water simulator
+# Liquids simulator
 
-Runs the real sketch on a PC. `main.cpp` includes `Water/Water.ino` and compiles it with `Water/Water.cpp` against
+Runs the real sketch on a PC. `main.cpp` includes `Liquids/Liquids.ino` and compiles it with `Liquids/Tank.cpp` against
 the fake headers in [fake/](fake): `Arduino.h` (simulated time) and `M5Unified.h` (a 240×135 RGB565 screen, an
 `M5Canvas` on the sketch's buffer, buttons and an accelerometer driven by a script). There is no separate
 animation: every image is the sketch's own output.

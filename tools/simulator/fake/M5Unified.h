@@ -1,4 +1,4 @@
-// Just enough of M5Unified / M5GFX to run the Water sketch on a PC.
+// Just enough of M5Unified / M5GFX to run the Liquids sketch on a PC.
 // The display is an RGB565 framebuffer the size of an M5StickC Plus screen.
 #pragma once
 

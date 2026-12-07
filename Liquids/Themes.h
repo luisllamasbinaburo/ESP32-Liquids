@@ -1,9 +1,9 @@
 // Copyright 2026 Luis Llamas. SPDX-License-Identifier: Apache-2.0
 // The liquids that button B cycles through. Each one has its own colours, viscosity, froth and bubbles.
 #pragma once
-#include "Water.h"
+#include "Tank.h"
 
-namespace water {
+namespace liquids {
 
 constexpr Palette Themes[] = {
     // name       background top / bottom      glass
@@ -34,4 +34,4 @@ constexpr Palette Themes[] = {
 };
 constexpr int ThemeCount = sizeof(Themes) / sizeof(Themes[0]);
 
-}  // namespace water
+}  // namespace liquids

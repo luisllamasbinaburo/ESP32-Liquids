@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "Config.h"
 
-namespace water {
+namespace liquids {
 
 struct Rgb {
     uint8_t r, g, b;
@@ -32,7 +32,7 @@ struct Palette {
     float foaminess;                      // froth made by fast motion, per second; 0 = never froths
     float foamLife;                       // seconds for froth to turn back into liquid (lava: to form crust)
     float head;                           // layer of froth on top after a reset, in grid cells
-    uint8_t bubbles;                      // rising bubbles or sparks, up to waterconfig::MaxBubbles
+    uint8_t bubbles;                      // rising bubbles or sparks, up to liquidsconfig::MaxBubbles
     float bubbleSize;                     // bubble radius, in pixels
     Effect effect;
 };
@@ -95,4 +95,4 @@ private:
 // Repeatable rocking motion, used by the demo mode and the simulator
 void demoGravity(float seconds, float& gx, float& gy);
 
-}  // namespace water
+}  // namespace liquids

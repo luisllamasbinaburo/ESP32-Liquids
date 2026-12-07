@@ -1,4 +1,4 @@
-# ESP32-Water
+# ESP32-Liquids
 
 **A tank of liquid on an M5StickC Plus. Tilt it, turn it over, shake it: water sloshes, beer foams, cola fizzes and lava cracks.**
 
@@ -98,19 +98,19 @@ Lying flat, the screen feels no gravity in its own plane and the liquid floats. 
    `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
 3. In **Tools → Board → Boards Manager**, install **esp32 by Espressif Systems** (tested with **4.0.0**).
 4. In **Tools → Manage Libraries**, install **M5Unified** (tested with **0.3.1**). It installs **M5GFX** (0.3.1) too.
-5. Open [Water/Water.ino](Water/Water.ino).
+5. Open [Liquids/Liquids.ino](Liquids/Liquids.ino).
 6. Select **Tools → Board → esp32 → M5StickCPlus** (or **M5Core2**) and the serial port, then **Upload**.
 
 With `arduino-cli`:
 
 ```bash
-arduino-cli compile -b esp32:esp32:m5stack_stickc_plus Water
-arduino-cli upload -b esp32:esp32:m5stack_stickc_plus -p <port> Water
+arduino-cli compile -b esp32:esp32:m5stack_stickc_plus Liquids
+arduino-cli upload -b esp32:esp32:m5stack_stickc_plus -p <port> Liquids
 ```
 
 ## Configuration
 
-Everything is in [Water/Config.h](Water/Config.h); the liquids are in [Water/Themes.h](Water/Themes.h).
+Everything is in [Liquids/Config.h](Liquids/Config.h); the liquids are in [Liquids/Themes.h](Liquids/Themes.h).
 
 | Constant | Default | Purpose |
 |---|---:|---|
@@ -150,9 +150,9 @@ ctest --test-dir build -C Release --output-on-failure
 ## Project structure
 
 ```text
-Water/
-├── Water.ino     the sketch: IMU, buttons, physics task, drawing
-├── Water.h/.cpp  the simulation and the renderer (no Arduino dependencies)
+Liquids/
+├── Liquids.ino   the sketch: IMU, buttons, physics task, drawing
+├── Tank.h/.cpp   the simulation and the renderer (no Arduino dependencies)
 ├── Themes.h      the liquids
 └── Config.h      settings
 tests/            physics checks (CTest)

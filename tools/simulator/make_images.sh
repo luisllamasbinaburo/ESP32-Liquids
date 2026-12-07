@@ -10,8 +10,8 @@ FRAMES="$SIM/frames"
 cmake -S "$SIM" -B "$SIM/build" > /dev/null
 cmake --build "$SIM/build" --config Release > /dev/null
 
-EXE="$SIM/build/water_sim"
-[ -f "$SIM/build/Release/water_sim.exe" ] && EXE="$SIM/build/Release/water_sim.exe"
+EXE="$SIM/build/liquids_sim"
+[ -f "$SIM/build/Release/liquids_sim.exe" ] && EXE="$SIM/build/Release/liquids_sim.exe"
 rm -rf "$FRAMES"
 mkdir -p "$FRAMES" "$OUT"
 "$EXE" "$FRAMES" "$OUT"

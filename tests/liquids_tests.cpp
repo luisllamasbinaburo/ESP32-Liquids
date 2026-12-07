@@ -1,7 +1,7 @@
 // Copyright 2026 Luis Llamas. SPDX-License-Identifier: Apache-2.0
 // Physics and renderer checks, run on the PC with CTest (see the README).
 #include "Themes.h"
-#include "Water.h"
+#include "Tank.h"
 #include <cmath>
 #include <cstdlib>
 #include <iostream>
@@ -16,13 +16,13 @@ static void require(bool ok, const char* message) {
 }
 
 int main() {
-    using namespace waterconfig;
+    using namespace liquidsconfig;
     constexpr size_t Count = RenderWidth * RenderHeight;
-    const water::Palette& palette = water::Themes[0];
+    const liquids::Palette& palette = liquids::Themes[0];
     // One guard word before and after the image, to catch writes out of bounds
     std::vector<uint16_t> guarded(Count + 2, 0xBEEF);
 
-    water::Tank tank;
+    liquids::Tank tank;
     require(!tank.render(guarded.data() + 1, Count, palette), "render before begin() must fail");
     require(tank.begin(), "allocation");
     require(!tank.render(nullptr, Count, palette) && !tank.render(guarded.data() + 1, Count - 1, palette), "buffer validation");
@@ -50,19 +50,19 @@ int main() {
     require(tank.stats().finite && tank.stats().particles == particles, "shaking");
 
     // Froth: a beer head floats on top, and shaking makes more of it
-    tank.setLiquid(water::Themes[1]);
+    tank.setLiquid(liquids::Themes[1]);
     for (int i = 0; i < 100; ++i) tank.advance(40, 0, 1);
     require(tank.stats().finite && tank.stats().particles == particles, "froth and bubbles stay stable");
 
     // Every liquid, including the viscous ones
-    for (int k = 0; k < water::ThemeCount; ++k) {
-        tank.setLiquid(water::Themes[k]);
+    for (int k = 0; k < liquids::ThemeCount; ++k) {
+        tank.setLiquid(liquids::Themes[k]);
         for (int i = 0; i < 40; ++i) tank.advance(40, 0.6f, 0.8f);
         tank.capture();
-        require(tank.render(guarded.data() + 1, Count, water::Themes[k]), "render every liquid");
+        require(tank.render(guarded.data() + 1, Count, liquids::Themes[k]), "render every liquid");
         require(tank.stats().finite, "every liquid stays stable");
     }
-    water::Palette broken = water::Themes[1];
+    liquids::Palette broken = liquids::Themes[1];
     broken.flipRatio = broken.foamLife = std::numeric_limits<float>::quiet_NaN();
     broken.bubbles = 255;
     tank.setLiquid(broken);
@@ -85,7 +85,7 @@ int main() {
     require(tank.stats().particles == particles && tank.stats().maximumSpeed == 0, "reset");
 
     // Same fixed-step schedule -> same result at different display rates
-    water::Tank a, b;
+    liquids::Tank a, b;
     require(a.begin() && b.begin(), "second allocation");
     for (int i = 0; i < 100; ++i) a.advance(20, 0.3f, 0.95f);
     for (int i = 0; i < 50; ++i) b.advance(40, 0.3f, 0.95f);
